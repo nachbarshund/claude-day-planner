@@ -24,8 +24,8 @@ var Q=[["P1","🔴 P1"],["P2","🟠 P2"],["P3","🔵 P3"],["P4","⚪️ P4"]],U=
 var SK=window.SKIP||[],DL=window.DEL||0;
 function lab(v){if(!v||v=="ohne")return "ohne Datum";var d=new Date(v+"T12:00");return W[d.getDay()]+" "+d.getDate()+"."+(d.getMonth()+1)+"."}
 function sb(t){return t[0].indexOf("↳")==0}
-function ov(t,k){var o=t[10];if(!o||Array.isArray(o)||!o[k])return"";var v=String(o[k]).replace(/\d{4}-\d\d-\d\d/g,function(m){return lab(m)});return '<p class="oc fo"><i>✏️ Vorher</i><s>'+v+'</s></p>'}
-function oc(t){var o=t[10];if(!o||!Array.isArray(o)||!o.length)return"";return '<p class="oc"><i>✏️ Vorher</i>'+o.map(function(x){return '<s>'+String(x).replace(/\d{4}-\d\d-\d\d/g,function(m){return lab(m)})+'</s>'}).join('')+'</p>'}
+function ov(t,k){var o=t[10];if(!o||Array.isArray(o)||!o[k])return"";var v=String(o[k]).replace(/\d{4}-\d\d-\d\d/g,function(m){return lab(m)});return '<p class="oc fo"><s>'+v+'</s></p>'}
+function oc(t){var o=t[10];if(!o||!Array.isArray(o)||!o.length)return"";return '<p class="oc">'+o.map(function(x){return '<s>'+String(x).replace(/\d{4}-\d\d-\d\d/g,function(m){return lab(m)})+'</s>'}).join('')+'</p>'}
 T.forEach(function(t){if(t[4]&&U.indexOf(t[4])<0)U.push(t[4])});
 function ea(x){return String(x).replace(/&/g,"&amp;").replace(/"/g,"&quot;")}
 function sel(e,id,a,v){return '<div class="fl"><span>'+e+'</span><select class="fx" id="'+id+'" onchange="calc()">'+a.map(function(o){o=typeof o=="string"?[o,o]:o;return '<option value="'+o[0]+'"'+(o[0]==v?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></div>'}
