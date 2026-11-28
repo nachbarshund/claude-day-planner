@@ -20,7 +20,7 @@ var s=document.createElement("style");s.textContent=css;document.head.appendChil
 var $=function(i){return document.getElementById(i)};
 var MD=window.MODE||"todo",PR=window.PRJ||(window.MODE?null:["📥 Inbox","☘️ Allgemein","🚗 Auto","🏡 Haus / Allgemein","🏊 Haus / Garten","🪣 Haushalt","💻 MacBook Pro","📱 iPhone","📲 iPad","⌚ Apple Watch","⚽️ U9 / F-Jugend","👦🏼 Mino","👦🏼 Nevio","👩🏻‍💼 Schatz","📺 Anschauen","📖 Lesen","🛍 Einkaufsliste","🛍 Einkaufsliste / DM","🛍 Einkaufsliste / Apotheke","🛍 Einkaufsliste / IKEA","🛍 Einkaufsliste / Action","🛍 Einkaufsliste / Metzger Spirkl"]),VB=window.VERB||"Anlegen",HD=window.HEAD||"Tasks prüfen und bestätigen",NA=MD=="todo"?" Tasks":" Einträge";
 $("app").innerHTML='<div class="ay"><b>👉 Aktion erforderlich</b>'+HD+'</div><div id="hd" class="g"></div><div id="L"></div><div id="K"></div><div class="fl" style="margin-top:12px"><span>📝</span><input class="fx" id="gc" placeholder="Kommentar für alle"></div><div id="W"></div><p class="g" id="S"></p><div class="bt"><button class="pb" onclick="go(1)">✅ '+VB+' ↗</button><p class="bd">Wird sofort ausgeführt, Kommentare arbeite ich dabei mit ein</p><button onclick="go(0)">✏️ Verbessern ↗</button><p class="bd">Kommentare einarbeiten und Vorschlag neu anzeigen, es wird noch nichts geschrieben</p></div>';
-var Q=[["P1","🔴 P1"],["P2","🟠 P2"],["P3","🔵 P3"],["P4","⚪️ P4"]],U=["2m","5m","10m","15m","20m","30m","45m","1h","2h"],W=["So","Mo","Di","Mi","Do","Fr","Sa"];
+var Q=[["P1","🔴 P1"],["P2","🟠 P2"],["P3","🔵 P3"],["P4","⚪️ P4"]],U=["–","2m","5m","10m","15m","20m","30m","45m","1h","2h"],W=["So","Mo","Di","Mi","Do","Fr","Sa"];
 var SK=window.SKIP||[],DL=window.DEL||0;
 function lab(v){if(!v||v=="ohne")return "ohne Datum";var d=new Date(v+"T12:00");return W[d.getDay()]+" "+d.getDate()+"."+(d.getMonth()+1)+"."}
 function sb(t){return t[0].indexOf("↳")==0}
@@ -53,7 +53,7 @@ window.all=function(v){T.forEach(function(t,i){tg(i,v);$("r"+i).querySelector("i
 function mn(v){var m=/^(?:(\d+)h)?(?:(\d+)m)?$/.exec(v||"");return m?(+m[1]||0)*60+(+m[2]||0):0}
 function fm(m){return m>=60?Math.floor(m/60)+"h"+(m%60?" "+m%60+"m":""):m+"m"}
 var BG={P1:60,P2:90,P3:120,P4:90};
-function fd(m){return m>=60?Math.floor(m/60)+"h"+(m%60?m%60+"m":""):m+"m"}
+function fd(m){return m<=0?"–":m>=60?Math.floor(m/60)+"h"+(m%60?m%60+"m":""):m+"m"}
 window.sy=function(){if(MD!="todo")return;var p=-1,s={};T.forEach(function(t,i){if(!sb(t)){p=i}else if(p>=0){s[p]=(s[p]||0)+(on[i]?mn($("u"+i).value):0)}});for(var k in s){var e=$("u"+k);if(!e)continue;var v=fd(s[k]);if(![].some.call(e.options,function(o){return o.value==v})){var o=document.createElement("option");o.value=v;o.textContent=v;e.appendChild(o)}e.value=v}};
 T.forEach(function(t,i){var e=sb(t)&&$("u"+i);if(e)e.addEventListener("change",function(){sy();calc()})});
 window.calc=function(){var n=0,by={},w=[],p=-1;T.forEach(function(t,i){if(!sb(t))p=i;if(!on[i])return;n++;var d=$("d"+i);if(!d||!d.value)return;var q=$("q"+i).value,m=mn($("u"+i).value);if(sb(t)&&p>=0){var pd=$("d"+p);if(pd&&pd.value==d.value&&on[p])return;if(pd&&pd.value&&on[p]){var pq=$("q"+p).value;by[pd.value][pq]=(by[pd.value][pq]||0)-m}}by[d.value]=by[d.value]||{};by[d.value][q]=(by[d.value][q]||0)+m});
