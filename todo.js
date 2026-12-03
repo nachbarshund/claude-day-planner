@@ -15,6 +15,7 @@ var css='.ay{background:#e3f6e6;border:1.5px solid #2e9e4f;border-left:6px solid
 +'.uk{margin:10px 0 0 30px;padding:10px 12px;border-radius:12px;border:.5px solid #ba7517;border-left:4px solid #ba7517;background:#faeeda;color:#633806;font-size:14px;line-height:1.45}.uk b{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}@media(prefers-color-scheme:dark){.uk{background:#33260f;border-color:#ef9f27;color:#fac775}.vn .to b{color:#4cc76f}}'
 +'.wn{margin:12px 0 0;padding:10px 14px;border-radius:12px;border:.5px solid #ba7517;border-left:4px solid #ba7517;background:#faeeda;color:#633806;font-size:13px;line-height:1.5}.wn b{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}@media(prefers-color-scheme:dark){.wn{background:#33260f;border-color:#ef9f27;color:#fac775}}'
 +'.lc{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:48px;box-sizing:border-box}.lp{width:auto;min-height:0;margin:0;padding:6px 12px;font-size:14px;line-height:1.3;border-radius:999px;border:.5px solid var(--border);color:var(--text-primary,inherit);background:color-mix(in srgb,#378add 16%,transparent);cursor:pointer;-webkit-appearance:none;appearance:none}.lp.al{background:var(--bg-secondary,rgba(128,128,128,.12))}.lp[data-on="0"]{text-decoration:line-through;opacity:.45;background:transparent}'
++'.stz{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:48px;box-sizing:border-box;padding:0 12px;font-size:16px;font-weight:600;border-radius:10px;border:.5px solid #2e9e4f;background:color-mix(in srgb,#2e9e4f 18%,transparent);color:var(--text-primary,inherit)}'
 +'.oc{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:6px 0 0;font-size:13px;line-height:1.4;color:var(--text-secondary)}.oc i{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.oc s{text-decoration:line-through;opacity:.75}.oc.fo{margin:-2px 0 0 38px}';
 var s=document.createElement("style");s.textContent=css;document.head.appendChild(s);
 var $=function(i){return document.getElementById(i)};
@@ -24,6 +25,7 @@ var Q=[["P1","🔴 P1"],["P2","🟠 P2"],["P3","🔵 P3"],["P4","⚪️ P4"]],U=
 var SK=window.SKIP||[],DL=window.DEL||0;
 function lab(v){if(!v||v=="ohne")return "ohne Datum";var d=new Date(v+"T12:00");return W[d.getDay()]+" "+d.getDate()+"."+(d.getMonth()+1)+"."}
 function sb(t){return t[0].indexOf("↳")==0}
+function st(t){var q=t[11];return q?'<div class="fl"><span>✔️</span><div class="stz">Status: '+q+'</div></div>':""}
 function ov(t,k){var o=t[10];if(!o||Array.isArray(o)||!o[k])return"";var v=String(o[k]).replace(/\d{4}-\d\d-\d\d/g,function(m){return lab(m)});return '<p class="oc fo"><s>'+v+'</s></p>'}
 function oc(t){var o=t[10];if(!o||!Array.isArray(o)||!o.length)return"";return '<p class="oc">'+o.map(function(x){return '<s>'+String(x).replace(/\d{4}-\d\d-\d\d/g,function(m){return lab(m)})+'</s>'}).join('')+'</p>'}
 T.forEach(function(t){if(t[4]&&U.indexOf(t[4])<0)U.push(t[4])});
@@ -43,7 +45,7 @@ $("L").innerHTML=T.map(function(t,i){var v=t[3]=="ohne"?"":t[3],b=sb(t),fs,x=MD=
 if(MD=="cal"){fs=x&&(x.a=="VERSCHOBEN"||x.a=="LÖSCHEN")?'<input type="hidden" id="n'+i+'" value="'+ea(t[2])+'">':'<div class="fl"><span>✏️</span><input class="fx" type="text" id="n'+i+'" value="'+ea(t[2])+'"></div>';
 if(x){hd=(a?'<span class="bg" style="--c:'+a[2]+'">'+a[0]+' '+a[1]+'</span>':'')+'<p class="t'+(x.a=="LÖSCHEN"?' del':'')+'">'+(t[0]=="Neu"?t[2]:t[0])+'</p>';
 ex='<div class="vn">'+(x.von?'<div'+(x.nach?' class="fr"':'')+'><i>'+(x.nach?'Von':'Wann')+'</i><b>'+x.von+'</b></div>':'')+(x.nach?'<div class="to"><i>Nach</i><b>'+x.nach+'</b></div>':'')+(x.kal?'<div><i>Kalender</i><span>'+x.kal+'</span></div>':'')+(x.ort?'<div><i>Ort</i><span>'+x.ort+'</span></div>':'')+'</div>'}}
-else if(MD=="meal")fs=sel("🍽️","n"+i,t[2],t[2][0]);else fs=(PR&&!b?pf(t,i)+ov(t,"p"):"")+(MD=="dur"?"":sel("🚦","q"+i,Q,t[2])+ov(t,"q")+('<div class="fl"><span>📅</span><input class="fx" type="date" id="d'+i+'" value="'+v+'" onchange="calc();rl('+i+')"><span class="dr" id="dr'+i+'"></span></div>'+ov(t,"d")))+sel("⏱️","u"+i,U,t[4])+ov(t,"u")+lb(t,i)+ov(t,"l");
+else if(MD=="meal")fs=sel("🍽️","n"+i,t[2],t[2][0]);else fs=(PR&&!b?pf(t,i)+ov(t,"p"):"")+(MD=="dur"?"":sel("🚦","q"+i,Q,t[2])+ov(t,"q")+('<div class="fl"><span>📅</span><input class="fx" type="date" id="d'+i+'" value="'+v+'" onchange="calc();rl('+i+')"><span class="dr" id="dr'+i+'"></span></div>'+ov(t,"d")))+sel("⏱️","u"+i,U,t[4])+ov(t,"u")+lb(t,i)+ov(t,"l")+st(t);
 return '<div class="r'+(b?' sub':'')+'" id="r'+i+'"><div class="top"><input type="checkbox" checked onchange="tg('+i+',this.checked)"><div>'+hd+'</div></div>'+ex+(uk(t[5])?hn(t[5]):'')+'<div class="f">'+fs+'<div class="fl"><span>💬</span><input class="fx" type="text" id="c'+i+'" placeholder="Kommentar oder Änderung"></div></div>'+(uk(t[5])?'':hn(t[5]))+'</div>'}).join("");
 if(SK.length)$("K").innerHTML='<p class="g">🗑️ Nicht angelegt, Reminder wird gelöscht ('+SK.length+'): '+SK.join(" · ")+'</p>';
 window.rl=function(i){var e=$("dr"+i),v=$("d"+i).value;if(!e)return;if(!v){e.textContent="";return}var n=new Date(),z=new Date(n.getFullYear(),n.getMonth(),n.getDate()),d=Math.round((new Date(v+"T12:00")-z)/864e5-.5);e.textContent="("+(d==0?"heute":d==1?"morgen":d==2?"übermorgen":d==-1?"gestern":W[new Date(v+"T12:00").getDay()])+")"};
@@ -64,6 +66,6 @@ $("S").textContent=DL?"🗑️ "+DL+" Reminders werden gelöscht":""};
 sy();calc();
 window.go=function(m){var l=T.map(function(t,i){var n=i+1+": ",id=t[6]?t[6]+" | ":"",c=$("c"+i).value.trim(),k=c?" | Kommentar: "+c:"";if(!on[i])return n+id+t[0]+" | nicht übernehmen";
 if(MD=="cal"){var x=t[7];return n+id+t[0]+" → "+$("n"+i).value.trim()+(x?" | "+x.a+(x.von?": "+x.von:"")+(x.nach?" → "+x.nach:""):"")+k}if(MD=="meal")return n+id+t[0]+" → "+$("n"+i).value+k;
-var j=$("j"+i);return n+id+t[0]+(MD=="dur"?"":" | "+$("q"+i).value+" | "+($("d"+i).value||"ohne"))+" | "+$("u"+i).value+(j?" | Projekt: "+j.value:"")+ls(i)+k}),g=$("gc").value.trim();
+var j=$("j"+i);return n+id+t[0]+(MD=="dur"?"":" | "+$("q"+i).value+" | "+($("d"+i).value||"ohne"))+" | "+$("u"+i).value+(j?" | Projekt: "+j.value:"")+ls(i)+(t[11]?" | Status: "+t[11]:"")+k}),g=$("gc").value.trim();
 sendPrompt((m?(window.VERB||"Anlegen"):"Verbessern")+" mit folgenden Einstellungen:\n"+l.join("\n")+(g?"\nKommentar für alle: "+g:""))};
 })();
